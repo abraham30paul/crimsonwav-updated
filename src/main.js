@@ -35,7 +35,14 @@ function initials(name = "Artist") {
   return name.trim().split(/\s+/).slice(0,2).map(x => x[0]?.toUpperCase() || "").join("") || "A";
 }
 function isManagerEmail(email) {
-  return MANAGER_EMAILS.map(x => x.toLowerCase()).includes(email.toLowerCase());
+  const normalizedEmail = String(email || "")
+    .trim()
+    .toLowerCase();
+
+  return MANAGER_EMAILS.some(
+    allowedEmail =>
+      String(allowedEmail).trim().toLowerCase() === normalizedEmail
+  );
 }
 
 $("authForm").addEventListener("submit", async (event) => {
