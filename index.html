@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101014" />
+  <title>CRIMSON WAV — Record Label Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <section class="auth-shell" id="authView">
+      <div class="auth-art">
+        <div class="brand"><span class="brand-mark">S</span> CRIMSON WAV</div>
+        <div class="art-copy">
+          <p class="eyebrow">INDEPENDENT MUSIC. BUILT TO LAST.</p>
+          <h1>Your sound.<br><em>Your world.</em></h1>
+          <p class="muted">A workspace for artists and the people who help their music travel.</p>
+        </div>
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="art-foot">RECORD LABEL MANAGEMENT SYSTEM · 2026</div>
+      </div>
+      <div class="auth-panel">
+        <div class="mobile-brand brand"><span class="brand-mark">S</span> CRIMSON WAV</div>
+        <div class="auth-card">
+          <p class="eyebrow">WELCOME TO THE STUDIO</p>
+          <h2 id="authTitle">Sign in to your space</h2>
+          <p class="muted" id="authSubtitle">Enter your email. We'll send you a secure sign-in link.</p>
+          <form id="authForm">
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            <label for="role">I am signing in as</label>
+            <select id="role">
+              <option value="artist">Artist</option>
+              <option value="manager">Label manager</option>
+            </select>
+            <button class="primary full" type="submit" id="authButton">Send sign-in link <span>↗</span></button>
+          </form>
+          <div class="notice" id="authNotice" aria-live="polite"></div>
+          <p class="tiny">Manager accounts are restricted to emails configured by the project administrator.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">S</span> CRIMSON WAV</div>
+        <div class="side-label">WORKSPACE</div>
+        <nav id="sideNav"></nav>
+        <div class="side-bottom">
+          <div class="user-chip"><div class="avatar" id="sideAvatar">A</div><div><strong id="sideName">Artist</strong><small id="sideRole">Artist account</small></div></div>
+          <button class="ghost full" id="logoutButton">↗ Sign out</button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div><p class="eyebrow" id="pageEyebrow">YOUR WORKSPACE</p><h2 id="pageTitle">Overview</h2></div>
+          <div class="top-user"><span class="status-dot"></span><span id="topEmail"></span></div>
+        </header>
+        <div id="pageContent" class="page-content"></div>
+      </main>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
