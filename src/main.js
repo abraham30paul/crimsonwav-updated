@@ -11,7 +11,6 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 const MANAGER_EMAILS = [
   "abraham30paul@gmail.com"
-  // CHANGE THIS to the manager email(s) allowed to register.
 ];
 
 const $ = (id) => document.getElementById(id);
