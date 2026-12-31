@@ -5,12 +5,13 @@ import { getStorage } from "firebase/storage";
 
 // Replace these values with the configuration from Firebase Console.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBHdzPZUk-gL7s_O3ckrpMI03SjMMfJlPo",
+  authDomain: "crimsonwav-updated.firebaseapp.com",
+  projectId: "crimsonwav-updated",
+  storageBucket: "crimsonwav-updated.firebasestorage.app",
+  messagingSenderId: "48712280581",
+  appId: "1:48712280581:web:e04c58164200fa7281ca6c",
+  measurementId: "G-KFKW7L3F99"
 };
 
 const app = initializeApp(firebaseConfig);
