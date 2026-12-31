@@ -66,22 +66,63 @@ $("authForm").addEventListener("submit", async (event) => {
   }
 });
 
+
 async function completeEmailLinkSignIn() {
-  if (!isSignInWithEmailLink(auth, window.location.href)) return;
-  let email = window.localStorage.getItem("crimsonWavEmailForSignIn");
-  if (!email) email = window.prompt("Confirm your email address to finish signing in:");
-  if (!email) return;
+  if (!isSignInWithEmailLink(auth, window.location.href)) {
+    return;
+  }
+
+  let email = localStorage.getItem("crimsonWavEmailForSignIn");
+
+  if (!email) {
+    email = window.prompt(
+      "Enter the email address you used to request the sign-in link:"
+    );
+  }
+
+  if (!email) {
+    showNotice("Email is required to complete sign-in.", "error");
+    return;
+  }
+
   try {
-    const result = await signInWithEmailLink(auth, email, window.location.href);
-    window.localStorage.removeItem("crimsonWavEmailForSignIn");
-    window.history.replaceState({}, document.title, window.location.pathname);
-    const requestedRole = window.localStorage.getItem("crimsonWavRequestedRole") || "artist";
-    await ensureProfile(result.user, requestedRole);
-    window.localStorage.removeItem("crimsonWavRequestedRole");
+    const result = await signInWithEmailLink(
+      auth,
+      email.trim(),
+      window.location.href
+    );
+
+    localStorage.removeItem("crimsonWavEmailForSignIn");
+    localStorage.removeItem("crimsonWavRequestedRole");
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    await ensureProfile(result.user, "artist");
+
+    const profileSnap = await getDoc(
+      doc(db, "users", result.user.uid)
+    );
+
+    currentUser = result.user;
+    currentProfile = profileSnap.data();
+
+    renderShell();
+    await navigate("overview");
+
   } catch (error) {
-    showNotice(error.message || "Sign-in link is invalid or expired. Request a new one.", "error");
+    console.error("Firebase email-link error:", error);
+
+    showNotice(
+      error.message || "Sign-in failed. Request a new email link.",
+      "error"
+    );
   }
 }
+
 
 async function ensureProfile(user, requestedRole) {
   const profileRef = doc(db, "users", user.uid);
